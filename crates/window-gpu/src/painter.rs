@@ -3,7 +3,8 @@
 //! macOS live-resize transaction presentation behind egui-wgpu's off-by-default
 //! `macos-window-resize-jitter-fix` feature, which SolidCraft does not enable.
 
-use crate::{RenderState, WindowConfig};
+use crate::{RenderState, WindowConfig, wgpu};
+use egui::epaint;
 use core::num::NonZeroU32;
 use egui::{Context, ViewportId, ViewportIdMap, ViewportIdSet};
 use egui_wgpu::capture::CaptureState;
