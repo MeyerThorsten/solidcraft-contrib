@@ -766,7 +766,7 @@ impl ConfigureRetry {
         let delay = std::time::Duration::from_millis((16u64 << doublings).min(1000));
         // A deadline past the clock's range can't happen in practice; it would make the try due.
         self.due = now.checked_add(delay);
-        let recreate = self.failures % SURFACE_RECREATE_AFTER == 0;
+        let recreate = self.failures.is_multiple_of(SURFACE_RECREATE_AFTER);
         self.recreate |= recreate;
         RetryPlan { failures: self.failures, first: self.failures == 1, delay, recreate }
     }
