@@ -291,9 +291,11 @@ impl Painter {
         resizing: bool,
         retry: crate::ConfigureRetry,
     ) {
+        let Some(render_state) = self.render_state.as_ref() else {
+            log::warn!("A surface was installed before the render state existed; ignored");
+            return;
+        };
         let alpha_mode = {
-            // Panic: We use the same failure mode as `resize_and_generate_depth_texture_view_and_msaa_view`
-            let render_state = self.render_state.as_ref().expect("install_surface called before render_state initialization");
             if self.support_transparent_backbuffer {
                 let supported_alpha_modes = surface.get_capabilities(&render_state.adapter).alpha_modes;
                 // Prefer pre multiplied over post multiplied!
