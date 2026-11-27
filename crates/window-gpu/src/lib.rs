@@ -32,6 +32,7 @@ use std::sync::Arc;
 use egui::epaint::mutex::RwLock;
 
 pub mod painter;
+pub mod runner;
 
 /// An error getting the window's graphics up.
 #[derive(thiserror::Error, Debug)]

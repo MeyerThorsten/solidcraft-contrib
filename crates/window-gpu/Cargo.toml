@@ -12,12 +12,14 @@ workspace = true
 [dependencies]
 egui = { workspace = true }
 egui-wgpu = { workspace = true, features = ["winit", "capture"] }
+# The window runner's input (`runner`); winit's own platform features come from it.
+egui-winit = { version = "0.37", default-features = false, features = ["clipboard", "links", "wayland", "x11"] }
 log = { workspace = true }
+pollster = { workspace = true }
 thiserror = { workspace = true }
 web-time = { workspace = true }
 winit = { version = "0.30", default-features = false }
 
 [dev-dependencies]
-pollster = { workspace = true }
 # Native backends, so the tests can open a device without a window (the app picks its own).
 wgpu = { workspace = true, features = ["metal", "vulkan", "dx12"] }

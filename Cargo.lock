@@ -6791,6 +6791,7 @@ version = "0.51.1"
 dependencies = [
  "egui",
  "egui-wgpu",
+ "egui-winit",
  "log",
  "pollster 0.4.0",
  "thiserror 2.0.21",
