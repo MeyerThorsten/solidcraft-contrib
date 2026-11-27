@@ -1,0 +1,23 @@
+[package]
+name = "solidcraft-window-gpu"
+description = "SolidCraft: the window's graphics device and surfaces on a stock egui-wgpu (first step of owning the window painter)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+egui = { workspace = true }
+egui-wgpu = { workspace = true, features = ["winit", "capture"] }
+log = { workspace = true }
+thiserror = { workspace = true }
+web-time = { workspace = true }
+winit = { version = "0.30", default-features = false }
+
+[dev-dependencies]
+pollster = { workspace = true }
+# Native backends, so the tests can open a device without a window (the app picks its own).
+wgpu = { workspace = true, features = ["metal", "vulkan", "dx12"] }
