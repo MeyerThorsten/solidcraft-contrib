@@ -17,6 +17,7 @@ egui-winit = { version = "0.37", default-features = false, features = ["clipboar
 log = { workspace = true }
 pollster = { workspace = true }
 thiserror = { workspace = true }
+wgpu = { workspace = true }
 web-time = { workspace = true }
 winit = { version = "0.30", default-features = false }
 
